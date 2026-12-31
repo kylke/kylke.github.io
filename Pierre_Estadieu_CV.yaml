@@ -1,0 +1,63 @@
+cv:
+  name: Pierre Estadieu
+  headline: Autosar Embedded Software Engineer
+  location: Stuttgart, Germany
+  email: estadieupierre@gmail.com
+  phone: "+491748587788"
+  social_networks:
+    - network: LinkedIn
+      username: pierre-estadieu
+  sections:
+    summary:
+      - Automotive Embedded Engineer with 10 years of experience with the Vector environment (SIPs and tooling) in configuring and optimizing Autosar components (basic software, RTE, and application) on multiple hardware platforms and for multiple OEMs. Collaborative team player with expertise in DaVinci tooling and ECU Extracts.
+    technical_work_experience:
+      - company: Technology and Strategy — for Vector
+        position: Autosar Embedded Software Engineer
+        start_date: 2018-01
+        end_date: present
+        location: Stuttgart
+        highlights:
+          - "**2026:** Development of additional features for a Vector customer around the new [SysDac project](https://projects.eclipse.org/projects/automotive.sysdac)."
+          - "**2026:** Integration of the BMW bootloader on S32K3xx. Support for the BMW team at Vector. Post-delivery customer support for escalated topics related to runtime, memory optimization and UDS trace analysis."
+          - "**2024–present:** Member of an Expert Group for Autosar ECU extracts and DaVinci tooling: 2nd-level support, analysis of issues in ECU extract processing, bug reporting, knowledge building within the team and for 1st-level support engineers. Handled most escalated topics within the team."
+          - "**2023:** Product Owner for a Stellantis project. MCAL and flash bootloader configuration for 2 new generations of ECUs. Technically responsible for 10 engineers across Europe, North America, Egypt and India. Managed highly escalated issues."
+          - "**2020–2022:** Technical Project Manager of an agile team of 4, extended to 7 Autosar embedded developers. Support and coaching for Vector customers on MICROSAR Classic and FBL products. Configuration and delivery of MICROSAR and FBL products (Tricore, RH850, SPC/MPC, S32R, S32K, Broadcom…)."
+          - "**2019–2020:** ANÜ at Vector. Support and coaching of Tier 1 customers for BMW projects."
+          - "**2018–2019:** Integration of Vector BSW with BMW components to pass FAT and E-sys BMW tests. About 5 projects completed on multiple hardware platforms; support and mentoring of new colleagues on at least 5 other projects."
+          - "**2018:** Quality and process checks for Vector's MICROSAR components."
+      - company: Technology and Strategy — for Bosch
+        position: Autosar Embedded Software Engineer
+        start_date: 2016-10
+        end_date: 2017-12
+        location: Hildesheim
+        highlights:
+          - Migration of hardware-oriented CDD components (Renesas V850 → RH850) and integration of the Bosch bootloader and bootloader updater.
+      - company: Continental
+        position: Master Thesis
+        start_date: 2016-03
+        end_date: 2016-09
+        location: Markdorf
+        highlights:
+          - Integrated OS-Applications using a Continental Autosar stack into an ECU for production.
+          - '"Freedom From Interference" integrated for the first time in a Continental Autosar stack.'
+    social_skills_and_competencies:
+      - Ability to adapt quickly to new projects and new technologies.
+      - Manage and work within projects with tight deadlines and high customer expectations.
+      - Work within an agile team with constant change.
+    certification:
+      - Certified Embedded Professional (CEP Vector program) – since 07/2022 (renewed in 2024)
+    education:
+      - institution: "[Grenoble INP – ENSE3](https://ense3.grenoble-inp.fr/en)"
+        area: Control Theory (equivalent to the former German "Diplom")
+        degree: Eng.
+        start_date: 2015
+        end_date: 2016
+      - institution: "[Grenoble INP – ENSE3](https://ense3.grenoble-inp.fr/en)"
+        area: Physics
+        degree: BSc
+        start_date: 2013
+        end_date: 2015
+    hobbies:
+      - Caving, alpinism, climbing, trekking, biking…
+design:
+  theme: classic

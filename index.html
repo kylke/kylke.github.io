@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierre Estadieu — CV</title>
+<meta name="description" content="Interactive CV — Autosar Embedded Software Engineer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23234e8c'/><text x='50' y='66' font-size='48' font-family='sans-serif' fill='white' text-anchor='middle'>PE</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --text: #1d2330; --muted: #5d6677;
+    --line: #e1e5ec; --accent: #234e8c; --accent-soft: #e6edf8; --hl: #fff4c2;
+    --shadow: 0 1px 3px rgba(20,30,50,.06), 0 4px 16px rgba(20,30,50,.05);
+  }
+  [data-theme="dark"] {
+    --bg: #10141b; --card: #171c25; --text: #e4e8ef; --muted: #98a2b3;
+    --line: #2a313d; --accent: #7fa8e8; --accent-soft: #1f2a3c; --hl: #4a3f12;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    transition: background .2s, color .2s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar-inner { max-width: 960px; margin: 0 auto; padding: .6rem 1.25rem; display: flex; gap: 1rem; align-items: center; }
+  .toolbar nav { display: flex; gap: 1rem; overflow-x: auto; flex: 1; scrollbar-width: none; }
+  .toolbar nav a { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .toolbar nav a.active { color: var(--accent); font-weight: 600; }
+  .btn {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 8px; padding: .35rem .7rem; font: inherit; font-size: .85rem; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  main { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+  header.hero { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center; margin-bottom: 2rem; }
+  .avatar {
+    width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: #fff; font-size: 2rem; font-weight: 700; letter-spacing: .03em;
+  }
+  [data-theme="dark"] .avatar { color: #10141b; }
+  h1 { margin: 0; font-size: 2.1rem; line-height: 1.15; }
+  .headline { color: var(--accent); font-weight: 600; font-size: 1.1rem; margin: .2rem 0 .6rem; }
+  .contacts { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; color: var(--muted); font-size: .92rem; }
+  .contacts span, .contacts a { display: inline-flex; align-items: center; gap: .35rem; }
+  .contacts svg { width: 15px; height: 15px; flex: none; }
+  .copy { cursor: pointer; border: none; background: none; color: var(--muted); padding: 0; font-size: .8rem; }
+  .copy:hover { color: var(--accent); }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin-bottom: 2rem; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; box-shadow: var(--shadow); }
+  .stat b { display: block; font-size: 1.6rem; color: var(--accent); line-height: 1.2; }
+  .stat span { color: var(--muted); font-size: .85rem; }
+
+  section.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 1.5rem 1.6rem; margin-bottom: 1.25rem; box-shadow: var(--shadow); scroll-margin-top: 4rem;
+  }
+  section.card > h2 {
+    margin: 0 0 1rem; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* Skill filter */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .5rem; }
+  .chip {
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    border-radius: 999px; padding: .25rem .75rem; font-size: .85rem; cursor: pointer; font-family: inherit;
+    transition: all .15s;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  [data-theme="dark"] .chip.on { color: #10141b; }
+  .chip small { opacity: .65; margin-left: .25rem; }
+  .filter-hint { color: var(--muted); font-size: .85rem; min-height: 1.3em; }
+  .group-label { width: 100%; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: .4rem; }
+
+  /* Timeline */
+  .job { position: relative; padding-left: 1.6rem; border-left: 2px solid var(--line); margin-left: .4rem; padding-bottom: 1.5rem; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before {
+    content: ""; position: absolute; left: -8px; top: .35rem; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--card); border: 3px solid var(--accent);
+  }
+  .job-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; cursor: pointer; user-select: none; }
+  .job-head h3 { margin: 0; font-size: 1.1rem; }
+  .job-head .company { color: var(--accent); font-weight: 500; }
+  .job-meta { color: var(--muted); font-size: .88rem; text-align: right; }
+  .job-meta .dur { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 0 .45rem; margin-left: .3rem; font-size: .8rem; }
+  .toggle { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+  .job ul { margin: .7rem 0 0; padding: 0; list-style: none; }
+  .job li {
+    position: relative; padding: .45rem .7rem; margin: 0 -.7rem; border-radius: 8px;
+    transition: opacity .2s, background .2s;
+  }
+  .job li .yr { display: inline-block; min-width: 7.4rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+  .job li .tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+  .job li .tag { font-size: .72rem; padding: .05rem .5rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); cursor: pointer; }
+  .job.collapsed ul { display: none; }
+  body.filtering .job li { opacity: .3; }
+  body.filtering .job li.match { opacity: 1; background: var(--hl); }
+  body.filtering .job.nomatch { display: none; }
+  mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 .1rem; }
+
+  .list { margin: 0; padding-left: 1.2rem; }
+  .list li { margin-bottom: .3rem; }
+  .edu { display: grid; grid-template-columns: 6.5rem 1fr; gap: .2rem 1rem; margin-bottom: .9rem; }
+  .edu:last-child { margin-bottom: 0; }
+  .edu .years { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .edu .deg { font-weight: 600; }
+  .edu .inst { color: var(--muted); font-size: .92rem; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .two-col section.card { margin-bottom: 0; }
+
+  footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 2rem; }
+  #error { display: none; background: #fdecec; color: #8a1c1c; border: 1px solid #f2b8b8; padding: 1rem; border-radius: 10px; }
+
+  @media (max-width: 640px) {
+    header.hero { grid-template-columns: 1fr; text-align: left; }
+    .avatar { width: 64px; height: 64px; font-size: 1.4rem; }
+    h1 { font-size: 1.7rem; }
+    .two-col { grid-template-columns: 1fr; }
+    .job-meta { text-align: left; }
+    .job li .yr { display: block; }
+    section.card { padding: 1.2rem; }
+  }
+
+  @media print {
+    :root, [data-theme="dark"] { --bg: #fff; --card: #fff; --text: #000; --muted: #444; --line: #ccc; --accent: #234e8c; --accent-soft: #eef2f8; --shadow: none; }
+    body { font-size: 11pt; }
+    .toolbar, .no-print, #skills, .toggle, .job li .tags { display: none !important; }
+    main { padding: 0; max-width: none; }
+    section.card { border: none; padding: .4rem 0; margin-bottom: .6rem; }
+    section.card > h2, .job-head { break-after: avoid; }
+    .job li, .edu, .two-col section.card { break-inside: avoid; }
+    .job.collapsed ul { display: block !important; }
+    body.filtering .job li { opacity: 1 !important; background: none !important; }
+    body.filtering .job.nomatch { display: block !important; }
+    .stats { display: none; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <div class="toolbar-inner">
+    <nav id="nav"></nav>
+    <button class="btn" id="theme" title="Toggle dark mode" aria-label="Toggle dark mode"><span id="theme-label">Dark</span></button>
+    <button class="btn" onclick="window.print()" title="Print or save as PDF">⎙ PDF</button>
+  </div>
+</div>
+
+<main>
+  <div id="error"></div>
+  <div id="app"></div>
+  <footer class="no-print">Generated from <a id="src-link" href="#">the CV YAML</a> · Last updated <span id="updated"></span></footer>
+</main>
+
+<script>
+const CV_FILE = "Pierre_Estadieu_CV.yaml";
+
+/* Keyword groups used for the interactive skill filter. A highlight matches a
+   tag when any of its patterns occurs in the text (case-insensitive). */
+const TAG_GROUPS = {
+  "Domain": {
+    "Autosar": [/autosar/i, /microsar/i],
+    "Bootloader / FBL": [/bootloader/i, /\bFBL\b/],
+    "MCAL": [/\bMCAL\b/],
+    "ECU Extracts": [/ECU extract/i],
+    "DaVinci tooling": [/davinci/i],
+    "Diagnostics (UDS)": [/\bUDS\b/],
+    "Runtime & memory": [/runtime/i, /memory optimi/i],
+    "Safety (FFI)": [/freedom from interference/i],
+    "CDD": [/\bCDD\b/],
+  },
+  "Hardware": {
+    "NXP S32K/S32R": [/S32K/, /S32R/],
+    "Renesas RH850/V850": [/RH850/, /V850/],
+    "Infineon Tricore": [/tricore/i],
+    "ST SPC/MPC": [/SPC\/MPC/],
+    "Broadcom": [/broadcom/i],
+  },
+  "OEM / Customer": {
+    "BMW": [/\bBMW\b/],
+    "Stellantis": [/stellantis/i],
+    "Vector": [/vector/i],
+    "Bosch": [/bosch/i],
+    "Continental": [/continental/i],
+  },
+  "Role": {
+    "Leadership": [/product owner/i, /project manager/i, /technically responsible/i],
+    "Customer support": [/support/i],
+    "Coaching & mentoring": [/coaching/i, /mentoring/i, /knowledge building/i],
+    "Agile": [/agile/i],
+  },
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* Minimal inline markdown: **bold**, *italic*, [text](url). */
+const md = s => esc(s)
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+  .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+const plain = s => String(s).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "");
+const titleize = k => k.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()).replace(/\b(And|Of|The)\b/g, w => w.toLowerCase());
+const slug = k => k.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function parseDate(d) {
+  if (d == null || /present/i.test(d)) return new Date();
+  const [y, m] = String(d).split("-").map(Number);
+  return new Date(y, (m || 1) - 1, 1);
+}
+function fmtDate(d) {
+  if (d == null) return "";
+  if (/present/i.test(d)) return "Present";
+  const [y, m] = String(d).split("-");
+  return m ? `${MONTHS[+m - 1]} ${y}` : y;
+}
+function duration(a, b) {
+  const s = parseDate(a), e = parseDate(b);
+  let months = (e.getFullYear() - s.getFullYear()) * 12 + e.getMonth() - s.getMonth() + 1;
+  const y = Math.floor(months / 12), m = months % 12;
+  return [y && `${y} yr${y > 1 ? "s" : ""}`, m && `${m} mo`].filter(Boolean).join(" ");
+}
+
+const ICON = {
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>',
+  github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>',
+};
+const SOCIAL_URL = {
+  linkedin: u => `https://www.linkedin.com/in/${u}`,
+  github: u => `https://github.com/${u}`,
+  xing: u => `https://www.xing.com/profile/${u}`,
+};
+
+function tagsFor(text) {
+  const t = plain(text), out = [];
+  for (const group of Object.values(TAG_GROUPS))
+    for (const [tag, pats] of Object.entries(group))
+      if (pats.some(p => p.test(t))) out.push(tag);
+  return out;
+}
+
+/* Split a leading "**2020–2022:**" period off a highlight. */
+function splitYear(h) {
+  const m = String(h).match(/^\*\*([^*]+?):?\*\*:?\s*(.*)$/s);
+  return m ? [m[1].replace(/:$/, ""), m[2]] : [null, h];
+}
+
+function render(data) {
+  const cv = data.cv, S = cv.sections || {};
+  document.title = `${cv.name} — CV`;
+  const app = document.getElementById("app");
+  const initials = cv.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2);
+  let html = "";
+
+  // ---- Hero
+  const contacts = [];
+  if (cv.location) contacts.push(`<span>${ICON.pin}${esc(cv.location)}</span>`);
+  if (cv.email) contacts.push(`<span>${ICON.mail}<a href="mailto:${esc(cv.email)}">${esc(cv.email)}</a> <button class="copy no-print" data-copy="${esc(cv.email)}" title="Copy email">copy</button></span>`);
+  if (cv.phone) {
+    const p = String(cv.phone);
+    const pretty = p.replace(/^\+49(\d{3})(\d+)$/, "+49 $1 $2");
+    contacts.push(`<span>${ICON.phone}<a href="tel:${esc(p)}">${esc(pretty)}</a></span>`);
+  }
+  for (const s of cv.social_networks || []) {
+    const k = s.network.toLowerCase(), url = (SOCIAL_URL[k] || (u => u))(s.username);
+    contacts.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${ICON[k] || ""}${esc(s.network)}</a>`);
+  }
+  html += `<header class="hero">
+    <div class="avatar" aria-hidden="true">${esc(initials)}</div>
+    <div><h1>${esc(cv.name)}</h1>
+      ${cv.headline ? `<div class="headline">${esc(cv.headline)}</div>` : ""}
+      <div class="contacts">${contacts.join("")}</div></div>
+  </header>`;
+
+  // ---- Stats
+  const jobsKey = Object.keys(S).find(k => /experience/i.test(k));
+  const jobs = jobsKey ? S[jobsKey] : [];
+  if (jobs.length) {
+    const first = jobs.reduce((a, j) => parseDate(j.start_date) < parseDate(a) ? j.start_date : a, jobs[0].start_date);
+    const years = Math.floor((new Date() - parseDate(first)) / (365.25 * 864e5));
+    const all = jobs.flatMap(j => j.highlights || []).join(" ");
+    const hw = Object.keys(TAG_GROUPS.Hardware).filter(t => TAG_GROUPS.Hardware[t].some(p => p.test(all))).length;
+    const oems = Object.keys(TAG_GROUPS["OEM / Customer"]).filter(t => TAG_GROUPS["OEM / Customer"][t].some(p => p.test(all))).length;
+    html += `<div class="stats">
+      <div class="stat"><b>${years}+</b><span>years in automotive embedded</span></div>
+      <div class="stat"><b>${hw}</b><span>MCU families</span></div>
+      <div class="stat"><b>${oems}</b><span>OEMs &amp; suppliers</span></div>
+      <div class="stat"><b>${jobs.length}</b><span>positions</span></div>
+    </div>`;
+  }
+
+  const nav = [];
+  const sectionCard = (key, inner) => { nav.push(key); return `<section class="card" id="${slug(key)}"><h2>${esc(titleize(key))}</h2>${inner}</section>`; };
+
+  // ---- Summary
+  if (S.summary) html += sectionCard("summary", S.summary.map(p => `<p style="margin:0 0 .5rem">${md(p)}</p>`).join(""));
+
+  // ---- Skill filter
+  if (jobs.length) {
+    const counts = {};
+    jobs.forEach(j => (j.highlights || []).forEach(h => tagsFor(h).forEach(t => counts[t] = (counts[t] || 0) + 1)));
+    let chips = "";
+    for (const [g, tags] of Object.entries(TAG_GROUPS)) {
+      const present = Object.keys(tags).filter(t => counts[t]);
+      if (!present.length) continue;
+      chips += `<div class="group-label">${esc(g)}</div>` +
+        present.map(t => `<button class="chip" data-tag="${esc(t)}">${esc(t)}<small>${counts[t]}</small></button>`).join("");
+    }
+    nav.push("skills");
+    html += `<section class="card no-print" id="skills"><h2>Explore by skill</h2>
+      <div class="filter-bar">${chips}</div>
+      <div class="filter-hint" id="hint">Select one or more skills to highlight matching experience.</div></section>`;
+  }
+
+  // ---- Experience timeline
+  if (jobs.length) {
+    const inner = jobs.map((j, i) => {
+      const items = (j.highlights || []).map(h => {
+        const [yr, rest] = splitYear(h), tags = tagsFor(h);
+        return `<li data-tags="${esc(tags.join("|"))}">${yr ? `<span class="yr">${esc(yr)}</span> ` : ""}${md(rest)}
+          ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag" data-tag="${esc(t)}">${esc(t)}</span>`).join("")}</div>` : ""}</li>`;
+      }).join("");
+      return `<div class="job${i > 0 ? " collapsed" : ""}">
+        <div class="job-head" role="button" tabindex="0" aria-expanded="${i === 0}">
+          <div><h3>${esc(j.position)}</h3><div class="company">${esc(j.company)}</div>
+            <div class="toggle">${i > 0 ? "▸ Show details" : "▾ Hide details"} · ${(j.highlights || []).length} item${(j.highlights || []).length > 1 ? "s" : ""}</div></div>
+          <div class="job-meta">${fmtDate(j.start_date)} – ${fmtDate(j.end_date)}<span class="dur">${duration(j.start_date, j.end_date)}</span><br>${esc(j.location || "")}</div>
+        </div><ul>${items}</ul></div>`;
+    }).join("");
+    html += sectionCard(jobsKey, inner);
+  }
+
+  // ---- Education
+  if (S.education) {
+    html += sectionCard("education", S.education.map(e => `<div class="edu">
+      <div class="years">${esc(e.start_date ?? "")}${e.end_date ? "–" + esc(e.end_date) : ""}</div>
+      <div><div class="deg">${esc(e.degree || "")}${e.area ? " · " + esc(e.area) : ""}</div><div class="inst">${md(e.institution)}</div></div>
+    </div>`).join(""));
+  }
+
+  // ---- Remaining simple list sections, in YAML order
+  const done = new Set(["summary", "education", jobsKey]);
+  const rest = Object.keys(S).filter(k => !done.has(k));
+  const listCard = k => sectionCard(k, Array.isArray(S[k])
+    ? `<ul class="list">${S[k].map(x => `<li>${md(typeof x === "string" ? x : (x.name || x.label || JSON.stringify(x)))}</li>`).join("")}</ul>`
+    : `<p>${md(S[k])}</p>`);
+  for (let i = 0; i < rest.length; i += 2) {
+    html += rest[i + 1] ? `<div class="two-col" style="margin-bottom:1.25rem">${listCard(rest[i])}${listCard(rest[i + 1])}</div>` : listCard(rest[i]);
+  }
+
+  app.innerHTML = html;
+  document.getElementById("nav").innerHTML = nav.map(k => `<a href="#${slug(k)}">${esc(titleize(k).replace(/Technical Work /, ""))}</a>`).join("");
+  wire();
+}
+
+function wire() {
+  // Expand / collapse jobs
+  document.querySelectorAll(".job-head").forEach(h => {
+    const toggle = () => {
+      const job = h.parentElement, c = job.classList.toggle("collapsed");
+      h.setAttribute("aria-expanded", !c);
+      const t = h.querySelector(".toggle");
+      t.textContent = t.textContent.replace(/^[▸▾] (Show|Hide)/, c ? "▸ Show" : "▾ Hide");
+    };
+    h.addEventListener("click", toggle);
+    h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  });
+
+  // Skill filtering (OR across selected tags)
+  const selected = new Set();
+  const apply = () => {
+    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", selected.has(c.dataset.tag)));
+    document.body.classList.toggle("filtering", selected.size > 0);
+    let n = 0;
+    document.querySelectorAll(".job").forEach(job => {
+      let any = false;
+      job.querySelectorAll("li").forEach(li => {
+        const m = li.dataset.tags.split("|").some(t => selected.has(t));
+        li.classList.toggle("match", m); if (m) { any = true; n++; }
+      });
+      job.classList.toggle("nomatch", selected.size > 0 && !any);
+      if (selected.size && any) job.classList.remove("collapsed");
+    });
+    document.getElementById("hint").innerHTML = selected.size
+      ? `${n} matching item${n !== 1 ? "s" : ""} · <a href="#" id="clear">clear filter</a>`
+      : "Select one or more skills to highlight matching experience.";
+    const clr = document.getElementById("clear");
+    if (clr) clr.onclick = e => { e.preventDefault(); selected.clear(); apply(); };
+    history.replaceState(null, "", selected.size ? "#skills=" + [...selected].map(encodeURIComponent).join(",") : location.pathname);
+  };
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-tag]");
+    if (!el) return;
+    const t = el.dataset.tag;
+    selected.has(t) ? selected.delete(t) : selected.add(t);
+    apply();
+    if (el.classList.contains("tag")) document.getElementById("skills").scrollIntoView();
+  });
+  // Shareable filter link: #skills=BMW,Bootloader%20%2F%20FBL
+  const m = location.hash.match(/^#skills=(.+)$/);
+  if (m) { m[1].split(",").map(decodeURIComponent).forEach(t => selected.add(t)); apply(); }
+
+  // Copy buttons
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "copied ✓"; setTimeout(() => b.textContent = "copy", 1500); } catch {}
+  }));
+
+  // Active nav link on scroll
+  const links = [...document.querySelectorAll("#nav a")];
+  const obs = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-30% 0px -60% 0px" });
+  document.querySelectorAll("section.card").forEach(s => obs.observe(s));
+}
+
+// Theme
+const root = document.documentElement;
+const saved = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+root.dataset.theme = saved;
+const setLabel = () => document.getElementById("theme-label").textContent = root.dataset.theme === "dark" ? "Light" : "Dark";
+setLabel();
+document.getElementById("theme").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", root.dataset.theme);
+  setLabel();
+};
+
+document.getElementById("src-link").href = CV_FILE;
+fetch(CV_FILE, { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); document.getElementById("updated").textContent = r.headers.get("last-modified") ? new Date(r.headers.get("last-modified")).toLocaleDateString() : new Date().toLocaleDateString(); return r.text(); })
+  .then(t => render(jsyaml.load(t)))
+  .catch(err => {
+    const e = document.getElementById("error");
+    e.style.display = "block";
+    e.innerHTML = `Could not load <code>${CV_FILE}</code>: ${esc(err.message)}.<br>
+      If you opened this file directly from disk, serve it instead: <code>python3 -m http.server</code> and open <code>http://localhost:8000</code>.`;
+  });
+</script>
+</body>
+</html>
