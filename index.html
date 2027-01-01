@@ -223,6 +223,16 @@ const TAG_GROUPS = {
   },
 };
 
+/* The four figures under the header. A value is fixed text, or a function of
+   the experience entries so it stays current. */
+const yearsSince = d => Math.floor((new Date() - parseDate(d)) / (365.25 * 864e5));
+const BANNER = [
+  { value: jobs => `${yearsSince(jobs.map(j => j.start_date).sort()[0])}+`, label: "years in AUTOSAR" },
+  { value: jobs => `${yearsSince((jobs.find(j => /vector/i.test(j.company)) || jobs[0]).start_date)}`, label: "years at Vector" },
+  { value: "10", label: "engineers led" },
+  { value: jobs => `${Object.values(TAG_GROUPS.Hardware).filter(ps => ps.some(p => p.test(jobs.flatMap(j => j.highlights || []).join(" ")))).length}`, label: "MCU families" },
+];
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /* Minimal inline markdown: **bold**, *italic*, [text](url). */
 const md = s => esc(s)
@@ -306,21 +316,12 @@ function render(data) {
       <div class="contacts">${contacts.join("")}</div></div>
   </header>`;
 
-  // ---- Stats
+  // ---- Stats banner (see BANNER at the top of the script)
   const jobsKey = Object.keys(S).find(k => /experience/i.test(k));
   const jobs = jobsKey ? S[jobsKey] : [];
   if (jobs.length) {
-    const first = jobs.reduce((a, j) => parseDate(j.start_date) < parseDate(a) ? j.start_date : a, jobs[0].start_date);
-    const years = Math.floor((new Date() - parseDate(first)) / (365.25 * 864e5));
-    const all = jobs.flatMap(j => j.highlights || []).join(" ");
-    const hw = Object.keys(TAG_GROUPS.Hardware).filter(t => TAG_GROUPS.Hardware[t].some(p => p.test(all))).length;
-    const oems = Object.keys(TAG_GROUPS["OEM / Customer"]).filter(t => TAG_GROUPS["OEM / Customer"][t].some(p => p.test(all))).length;
-    html += `<div class="stats">
-      <div class="stat"><b>${years}+</b><span>years in automotive embedded</span></div>
-      <div class="stat"><b>${hw}</b><span>MCU families</span></div>
-      <div class="stat"><b>${oems}</b><span>OEMs &amp; suppliers</span></div>
-      <div class="stat"><b>${jobs.length}</b><span>positions</span></div>
-    </div>`;
+    const stats = BANNER.map(b => [typeof b.value === "function" ? b.value(jobs) : b.value, b.label]);
+    html += `<div class="stats">${stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>`;
   }
 
   const nav = [];
