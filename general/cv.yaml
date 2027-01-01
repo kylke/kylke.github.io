@@ -1,6 +1,6 @@
 cv:
   name: Pierre Estadieu
-  headline: Senior AUTOSAR Embedded Software Engineer · MICROSAR & Flash Bootloader
+  headline: Embedded Software Engineer · Safety-Critical Systems · Customer-Focused
   location: Stuttgart, Germany
   email: estadieupierre@gmail.com
   phone: "+491748587788"
@@ -9,47 +9,56 @@ cv:
       username: pierre-estadieu
   sections:
     summary:
-      - Embedded software engineer with 10+ years in automotive AUTOSAR Classic, 9 of them embedded at Vector. Specialist in MICROSAR BSW, RTE and flash bootloader integration across NXP, Renesas, Infineon and ST platforms for OEMs including BMW and Stellantis. First- and second-level expert for ECU extracts and DaVinci tooling, experienced as technical lead and product owner for distributed teams of up to 10 engineers. Hands-on with agentic AI coding, applied in my own open-source projects and at work.
+      - Embedded software engineer with 10+ years of turning complex customer problems into reliable, working systems. Most of this experience is in automotive software built on [AUTOSAR](https://www.autosar.org/), the industry's standard software architecture for vehicle control units, working with OEMs and suppliers across Europe, Asia and North America. Handles around 100 customer cases a year, understanding each customer's context to find the solution that fits their project, with consistently positive feedback. Experienced technical lead for distributed teams of up to 10 engineers, with a background in functional safety and quality processes (ISO 26262, the automotive counterpart of IEC 61508, and ASPICE). Hands-on with agentic AI coding, orchestrating AI agents at work and in open-source projects.
+      - Open to roles anywhere in Germany or in Taiwan.
     technical_work_experience:
-      - company: Technology & Strategy (consultancy) — on-site at Vector Informatik
-        position: AUTOSAR Embedded Software Engineer
+      - company: Technology & Strategy (consultancy) — on-site at Vector Informatik (automotive software and tools)
+        position: Embedded Software Engineer
         start_date: 2018-01
         end_date: present
         location: Stuttgart
         highlights:
           - "**2026:** Developed new features for an OEM based on the Eclipse [SysDac project](https://projects.eclipse.org/projects/automotive.sysdac), using agentic AI coding. The collaboration went well and led the OEM to show renewed interest for 2027."
-          - "**2026:** Integrated the BMW flash bootloader on NXP S32K3xx. Resolved escalated customer issues after delivery in runtime, memory optimisation and UDS trace analysis."
-          - "**2024–present:** First- and second-level customer support expert for AUTOSAR ECU extracts and DaVinci tooling. Worked directly with customers to understand their issues and find the best solution for their project. Analysed extract-processing failures, filed product bugs, trained support colleagues, and handled most of the team's escalated cases. Integrated and developed agentic AI tools to speed up analysis. Received consistently positive customer feedback over 3 years."
-          - "**2023:** Product Owner for Stellantis: led MCAL and flash bootloader configuration for 2 new ECU generations, with technical responsibility for 10 engineers across Europe, North America, Egypt and India."
-          - "**2020–2022:** Technical project manager of an agile team that grew from 4 to 7 developers. Configured and delivered MICROSAR and FBL on Tricore, RH850, SPC5/MPC5, S32R, S32K and Broadcom, and coached customers."
-          - "**2019–2020:** Embedded at Vector (temporary staffing): supported and coached Tier 1 suppliers on BMW projects."
-          - "**2018–2019:** Integrated Vector BSW with BMW components to pass BMW FAT and E-Sys tests: delivered ~5 projects on multiple platforms and mentored new colleagues on 5 more."
-          - "**2018:** Performed quality and process audits of MICROSAR components according to ASPICE/ISO 26262."
+          - "**2026:** Integrated firmware update software (bootloader) for BMW on a new microcontroller. Resolved escalated customer issues after delivery in runtime, memory optimisation and diagnostic communication."
+          - "**2024–present:** First- and second-level technical support expert for system configuration files and configuration tools: around 100 customer cases a year, for OEMs and suppliers on every continent. Worked directly with customers to understand their issues and find the best solution for their project, with consistently positive customer feedback. Handled most of the team's escalated cases and trained support colleagues. Integrated and developed agentic AI tools to speed up analysis."
+          - "**2023:** Product Owner for Stellantis: led the configuration of hardware drivers and firmware update software for 2 new generations of control units, with technical responsibility for 10 engineers across Europe, India, North America and Egypt."
+          - "**2020–2022:** Technical project manager of an agile team that grew from 4 to 7 developers. Configured and delivered embedded base software and firmware update software for a wide range of microcontrollers, and coached customers."
+          - "**2018–2020:** Integrated embedded base software with BMW components and delivered about 5 projects through customer acceptance tests. Supported and coached Tier 1 suppliers on BMW projects and mentored new colleagues. Started with quality and process audits according to ASPICE and ISO 26262."
       - company: Technology & Strategy (consultancy) — on-site at Bosch
-        position: AUTOSAR Embedded Software Engineer
+        position: Embedded Software Engineer
         start_date: 2016-10
         end_date: 2017-12
         location: Hildesheim
         highlights:
-          - Migrated hardware-specific CDD components from Renesas V850 to RH850, and integrated the Bosch bootloader and bootloader updater.
+          - Migrated low-level hardware drivers to a new microcontroller generation, and integrated the bootloader and its updater.
       - company: Continental
         position: Master Thesis
         start_date: 2016-03
         end_date: 2016-09
         location: Markdorf
         highlights:
-          - Integrated OS-Applications into a production ECU using Continental's AUTOSAR stack.
-          - Implemented Freedom From Interference (ISO 26262) in Continental's AUTOSAR stack for the first time.
+          - Integrated separate operating-system applications into a control unit for production.
+          - Implemented safety isolation between software components (ISO 26262 Freedom From Interference) for the first time in Continental's software platform.
     open_source_contributions:
-      - name: "[openEaC — ECU as Code](https://github.com/kylke/openEaC)"
-        summary: Builds the software of small CAN ECUs from a Starlark model, using the unchanged AUTOSAR OS and BSW of EasyXMen, a generated configuration, CMake, and tests on an emulated board (QEMU), with no AUTOSAR authoring tool needed. Built with agentic AI coding.
       - name: "[openEaC netSim — Network Simulator](https://github.com/kylke/openEaC_netSim)"
-        summary: A Rust CAN network simulator with a browser GUI. It runs emulated ECUs under test, plays the rest of the bus, decodes the trace into signals and connects to Vector SIL Kit, all on a deterministic simulation clock. Built with agentic AI coding.
+        summary: A Rust network simulator with a browser GUI for testing embedded controllers. It runs emulated controllers, simulates the rest of the network, decodes the traffic into readable signals and connects to Vector SIL Kit, all on a deterministic simulation clock. Built by orchestrating AI coding agents.
+      - name: "[openEaC — ECU as Code](https://github.com/kylke/openEaC)"
+        summary: Builds the software of small CAN control units from a Python-like model, on an open-source AUTOSAR stack, with automated tests on an emulated board and no proprietary authoring tool. Built by orchestrating AI coding agents.
       - name: "[Taiwanese Mahjong](https://github.com/kylke/mahjong)"
-        summary: A 16-tile Taiwanese mahjong game in Dart/Flutter for Android, desktop and the browser, with bots, LAN multiplayer and automatic scoring. Built as a hands-on project to learn agentic coding with AI assistants.
+        summary: A 16-tile Taiwanese mahjong game for Android, desktop and the browser, with bots, local-network multiplayer and automatic scoring. Built as a hands-on project to learn agentic coding with AI assistants.
+    technical_skills:
+      - label: Embedded software
+        details: Real-time operating systems, base software and hardware drivers, bootloaders and firmware updates, runtime and memory optimisation
+      - label: Communication
+        details: CAN, Automotive Ethernet, diagnostic protocols
+      - label: Safety & quality
+        details: ISO 26262 functional safety, ASPICE
+      - label: Tools & methods
+        details: Git, agile teams, agentic AI coding (orchestrating AI agents)
     soft_skills:
+      - Understanding each customer's context and finding the solution that fits it.
       - Fast ramp-up on new projects, toolchains and hardware.
-      - Delivering under tight deadlines with demanding OEM customers.
+      - Delivering under tight deadlines with demanding customers.
       - Working in agile teams through constant change.
     certification:
       - Vector Certified Embedded Professional (CEP), 2022, renewed 2024.
@@ -67,7 +76,7 @@ cv:
         start_date: 2013
         end_date: 2016
         highlights:
-          - Master thesis at Continental (AUTOSAR, Freedom From Interference).
+          - Master thesis at Continental (embedded software, functional safety).
       - institution: Lycée Déodat de Séverac, Toulouse, France
         area: Preparatory classes for engineering schools (CPGE)
         degree: PTSI / PT*

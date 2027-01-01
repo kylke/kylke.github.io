@@ -86,7 +86,8 @@ section.card > h2 {
 .job-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; cursor: pointer; user-select: none; }
 .job-head h3 { margin: 0; font-size: 1.1rem; }
 .job-head .company { color: var(--accent); font-weight: 500; }
-.job-meta { color: var(--muted); font-size: .88rem; text-align: right; }
+.job-head > div:first-child { flex: 1 1 18rem; min-width: 0; }
+.job-meta { flex: none; color: var(--muted); font-size: .88rem; text-align: right; }
 .job-meta .dur { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 0 .45rem; margin-left: .3rem; font-size: .8rem; }
 .toggle { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
 .job ul { margin: .7rem 0 0; padding: 0; list-style: none; }
