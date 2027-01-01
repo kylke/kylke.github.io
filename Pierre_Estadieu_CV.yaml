@@ -40,6 +40,11 @@ cv:
         highlights:
           - Integrated OS-Applications using a Continental Autosar stack into an ECU for production.
           - '"Freedom From Interference" integrated for the first time in a Continental Autosar stack.'
+    open_source_contributions:
+      - name: "[openEaC — ECU as Code](https://github.com/kylke/openEaC)"
+        summary: Builds the software of small CAN ECUs from a Starlark model, using the unchanged AUTOSAR OS and BSW of EasyXMen, a generated configuration, CMake, and tests on an emulated board (QEMU), with no AUTOSAR authoring tool needed.
+      - name: "[openEaC netSim — Network Simulator](https://github.com/kylke/openEaC_netSim)"
+        summary: A Rust CAN network simulator with a browser GUI. It runs emulated ECUs under test, plays the rest of the bus, decodes the trace into signals and connects to Vector SIL Kit, all on a deterministic simulation clock.
     social_skills_and_competencies:
       - Ability to adapt quickly to new projects and new technologies.
       - Manage and work within projects with tight deadlines and high customer expectations.

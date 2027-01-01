@@ -120,6 +120,11 @@
   .edu .years { color: var(--muted); font-variant-numeric: tabular-nums; }
   .edu .deg { font-weight: 600; }
   .edu .inst { color: var(--muted); font-size: .92rem; }
+  .oss { margin-bottom: 1rem; }
+  .oss:last-child { margin-bottom: 0; }
+  .oss-name { display: flex; align-items: center; gap: .5rem; font-weight: 600; font-size: 1.02rem; }
+  .oss-name svg { width: 17px; height: 17px; color: var(--muted); flex: none; }
+  .oss-sum { color: var(--muted); margin-top: .2rem; padding-left: calc(17px + .5rem); }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .two-col section.card { margin-bottom: 0; }
 
@@ -169,6 +174,8 @@
 
 <script>
 const CV_FILE = "Pierre_Estadieu_CV.yaml";
+/* Header fields from the YAML that are not shown on the web page. */
+const HIDDEN_FIELDS = ["phone"];
 
 /* Keyword groups used for the interactive skill filter. A highlight matches a
    tag when any of its patterns occurs in the text (case-insensitive). */
@@ -273,7 +280,7 @@ function render(data) {
   const contacts = [];
   if (cv.location) contacts.push(`<span>${ICON.pin}${esc(cv.location)}</span>`);
   if (cv.email) contacts.push(`<span>${ICON.mail}<a href="mailto:${esc(cv.email)}">${esc(cv.email)}</a> <button class="copy no-print" data-copy="${esc(cv.email)}" title="Copy email">copy</button></span>`);
-  if (cv.phone) {
+  if (cv.phone && !HIDDEN_FIELDS.includes("phone")) {
     const p = String(cv.phone);
     const pretty = p.replace(/^\+49(\d{3})(\d+)$/, "+49 $1 $2");
     contacts.push(`<span>${ICON.phone}<a href="tel:${esc(p)}">${esc(pretty)}</a></span>`);
@@ -347,6 +354,16 @@ function render(data) {
     html += sectionCard(jobsKey, inner);
   }
 
+  // ---- Open source (name + summary entries)
+  const ossKey = Object.keys(S).find(k => /open_source/i.test(k));
+  if (ossKey) {
+    html += sectionCard(ossKey, S[ossKey].map(o => `<div class="oss">
+      <div class="oss-name">${ICON.github}${md(o.name)}</div>
+      ${o.summary ? `<div class="oss-sum">${md(o.summary)}</div>` : ""}
+      ${(o.highlights || []).length ? `<ul class="list">${o.highlights.map(h => `<li>${md(h)}</li>`).join("")}</ul>` : ""}
+    </div>`).join(""));
+  }
+
   // ---- Education
   if (S.education) {
     html += sectionCard("education", S.education.map(e => `<div class="edu">
@@ -356,7 +373,7 @@ function render(data) {
   }
 
   // ---- Remaining simple list sections, in YAML order
-  const done = new Set(["summary", "education", jobsKey]);
+  const done = new Set(["summary", "education", jobsKey, ossKey]);
   const rest = Object.keys(S).filter(k => !done.has(k));
   const listCard = k => sectionCard(k, Array.isArray(S[k])
     ? `<ul class="list">${S[k].map(x => `<li>${md(typeof x === "string" ? x : (x.name || x.label || JSON.stringify(x)))}</li>`).join("")}</ul>`
@@ -366,7 +383,7 @@ function render(data) {
   }
 
   app.innerHTML = html;
-  document.getElementById("nav").innerHTML = nav.map(k => `<a href="#${slug(k)}">${esc(titleize(k).replace(/Technical Work /, ""))}</a>`).join("");
+  document.getElementById("nav").innerHTML = nav.map(k => `<a href="#${slug(k)}">${esc(titleize(k).replace(/Technical Work /, "").replace(/ Contributions/, "").replace(/Social Skills and Competencies/, "Soft Skills"))}</a>`).join("");
   wire();
 }
 
