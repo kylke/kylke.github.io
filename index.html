@@ -181,21 +181,21 @@ const HIDDEN_FIELDS = ["phone"];
    tag when any of its patterns occurs in the text (case-insensitive). */
 const TAG_GROUPS = {
   "Domain": {
-    "Autosar": [/autosar/i, /microsar/i],
+    "AUTOSAR": [/autosar/i, /microsar/i],
     "Bootloader / FBL": [/bootloader/i, /\bFBL\b/],
     "MCAL": [/\bMCAL\b/],
     "ECU Extracts": [/ECU extract/i],
     "DaVinci tooling": [/davinci/i],
     "Diagnostics (UDS)": [/\bUDS\b/],
     "Runtime & memory": [/runtime/i, /memory optimi/i],
-    "Safety (FFI)": [/freedom from interference/i],
+    "Safety & quality": [/freedom from interference/i, /ISO ?26262/i, /ASPICE/i],
     "CDD": [/\bCDD\b/],
   },
   "Hardware": {
     "NXP S32K/S32R": [/S32K/, /S32R/],
     "Renesas RH850/V850": [/RH850/, /V850/],
     "Infineon Tricore": [/tricore/i],
-    "ST SPC/MPC": [/SPC\/MPC/],
+    "ST SPC5/MPC5": [/SPC5?\/MPC5?/],
     "Broadcom": [/broadcom/i],
   },
   "OEM / Customer": {
@@ -206,9 +206,9 @@ const TAG_GROUPS = {
     "Continental": [/continental/i],
   },
   "Role": {
-    "Leadership": [/product owner/i, /project manager/i, /technically responsible/i],
-    "Customer support": [/support/i],
-    "Coaching & mentoring": [/coaching/i, /mentoring/i, /knowledge building/i],
+    "Leadership": [/product owner/i, /project manager/i, /technical responsibility/i],
+    "Customer support": [/support/i, /escalat/i],
+    "Coaching & mentoring": [/coach/i, /mentor/i, /train/i],
     "Agile": [/agile/i],
   },
 };
@@ -383,7 +383,7 @@ function render(data) {
   }
 
   app.innerHTML = html;
-  document.getElementById("nav").innerHTML = nav.map(k => `<a href="#${slug(k)}">${esc(titleize(k).replace(/Technical Work /, "").replace(/ Contributions/, "").replace(/Social Skills and Competencies/, "Soft Skills"))}</a>`).join("");
+  document.getElementById("nav").innerHTML = nav.map(k => `<a href="#${slug(k)}">${esc(titleize(k).replace(/Technical Work /, "").replace(/ Contributions/, ""))}</a>`).join("");
   wire();
 }
 
