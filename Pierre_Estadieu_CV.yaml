@@ -42,9 +42,9 @@ cv:
           - Implemented Freedom From Interference (ISO 26262) in Continental's AUTOSAR stack for the first time.
     open_source_contributions:
       - name: "[openEaC — ECU as Code](https://github.com/kylke/openEaC)"
-        summary: Builds the software of small CAN ECUs from a Starlark model, using the unchanged AUTOSAR OS and BSW of EasyXMen, a generated configuration, CMake, and tests on an emulated board (QEMU), with no AUTOSAR authoring tool needed.
+        summary: Builds the software of small CAN ECUs from a Starlark model, using the unchanged AUTOSAR OS and BSW of EasyXMen, a generated configuration, CMake, and tests on an emulated board (QEMU), with no AUTOSAR authoring tool needed. Built with agentic AI coding.
       - name: "[openEaC netSim — Network Simulator](https://github.com/kylke/openEaC_netSim)"
-        summary: A Rust CAN network simulator with a browser GUI. It runs emulated ECUs under test, plays the rest of the bus, decodes the trace into signals and connects to Vector SIL Kit, all on a deterministic simulation clock.
+        summary: A Rust CAN network simulator with a browser GUI. It runs emulated ECUs under test, plays the rest of the bus, decodes the trace into signals and connects to Vector SIL Kit, all on a deterministic simulation clock. Built with agentic AI coding.
       - name: "[Taiwanese Mahjong](https://github.com/kylke/mahjong)"
         summary: A 16-tile Taiwanese mahjong game in Dart/Flutter for Android, desktop and the browser, with bots, LAN multiplayer and automatic scoring. Built as a hands-on project to learn agentic coding with AI assistants.
     soft_skills:
