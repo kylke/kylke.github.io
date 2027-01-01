@@ -17,9 +17,9 @@ cv:
         end_date: present
         location: Stuttgart
         highlights:
-          - "**2026:** Developed new features for a Vector customer based on the Eclipse [SysDac project](https://projects.eclipse.org/projects/automotive.sysdac)."
+          - "**2026:** Developed new features for an OEM based on the Eclipse [SysDac project](https://projects.eclipse.org/projects/automotive.sysdac). The collaboration went well and led the OEM to show renewed interest for 2027."
           - "**2026:** Integrated the BMW flash bootloader on NXP S32K3xx. Resolved escalated customer issues after delivery in runtime, memory optimisation and UDS trace analysis."
-          - "**2024–present:** Second-level expert for AUTOSAR ECU extracts and DaVinci tooling: analysed extract-processing failures, filed product bugs, trained first-level support, and handled most of the team's escalated cases."
+          - "**2024–present:** First- and second-level customer support expert for AUTOSAR ECU extracts and DaVinci tooling. Worked directly with customers to understand their issues and find the best solution for their project. Analysed extract-processing failures, filed product bugs, trained support colleagues, and handled most of the team's escalated cases. Received consistently positive customer feedback over 3 years."
           - "**2023:** Product Owner for Stellantis: led MCAL and flash bootloader configuration for 2 new ECU generations, with technical responsibility for 10 engineers across Europe, North America, Egypt and India."
           - "**2020–2022:** Technical project manager of an agile team that grew from 4 to 7 developers. Configured and delivered MICROSAR and FBL on Tricore, RH850, SPC5/MPC5, S32R, S32K and Broadcom, and coached customers."
           - "**2019–2020:** Embedded at Vector (temporary staffing): supported and coached Tier 1 suppliers on BMW projects."
