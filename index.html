@@ -120,6 +120,8 @@
   .edu:last-child { margin-bottom: 0; }
   .edu .years { color: var(--muted); font-variant-numeric: tabular-nums; }
   .edu .deg { font-weight: 600; }
+  .edu .field { color: var(--accent); }
+  .edu .degree { font-weight: 500; color: var(--text); }
   .edu .inst { color: var(--muted); font-size: .92rem; }
   .oss { margin: 0 -.7rem 1rem; padding: .45rem .7rem; border-radius: 8px; transition: opacity .2s, background .2s; }
   .oss-tags { margin-top: .35rem; padding-left: calc(17px + .5rem); }
@@ -379,7 +381,7 @@ function render(data) {
   if (S.education) {
     html += sectionCard("education", S.education.map(e => `<div class="edu">
       <div class="years">${esc(e.start_date ?? "")}${e.end_date ? "–" + esc(e.end_date) : ""}</div>
-      <div><div class="deg">${esc(e.degree || "")}${e.area ? " · " + esc(e.area) : ""}</div><div class="inst">${md(e.institution)}</div>${(e.highlights || []).map(h => `<div class="inst">${md(h)}</div>`).join("")}</div>
+      <div><div class="deg"><span class="field">${esc(e.area || "")}</span>${e.area && e.degree ? " · " : ""}<span class="degree">${esc(e.degree || "")}</span></div><div class="inst">${md(e.institution)}</div>${(e.highlights || []).map(h => `<div class="inst">${md(h)}</div>`).join("")}</div>
     </div>`).join(""));
   }
 
