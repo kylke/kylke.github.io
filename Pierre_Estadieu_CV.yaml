@@ -61,16 +61,18 @@ cv:
       - label: German
         details: Professional working proficiency
     education:
-      - institution: "[Grenoble INP – ENSE3](https://ense3.grenoble-inp.fr/en)"
-        area: Control Engineering (Dipl.-Ing. equivalent)
-        degree: Eng.
-        start_date: 2015
-        end_date: 2016
-      - institution: "[Grenoble INP – ENSE3](https://ense3.grenoble-inp.fr/en)"
-        area: Physics
-        degree: BSc
+      - institution: "[Grenoble INP – ENSE3](https://ense3.grenoble-inp.fr/en), France"
+        area: Control Engineering
+        degree: Diplôme d'Ingénieur (Master's level, equivalent to German Dipl.-Ing.)
         start_date: 2013
-        end_date: 2015
+        end_date: 2016
+        highlights:
+          - Master thesis at Continental (AUTOSAR, Freedom From Interference).
+      - institution: Lycée Déodat de Séverac, Toulouse, France
+        area: Preparatory classes for the French engineering schools (CPGE)
+        degree: PTSI / PT*
+        start_date: 2011
+        end_date: 2013
     hobbies:
       - Caving, alpinism, climbing, trekking, biking…
 design:

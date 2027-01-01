@@ -379,7 +379,7 @@ function render(data) {
   if (S.education) {
     html += sectionCard("education", S.education.map(e => `<div class="edu">
       <div class="years">${esc(e.start_date ?? "")}${e.end_date ? "–" + esc(e.end_date) : ""}</div>
-      <div><div class="deg">${esc(e.degree || "")}${e.area ? " · " + esc(e.area) : ""}</div><div class="inst">${md(e.institution)}</div></div>
+      <div><div class="deg">${esc(e.degree || "")}${e.area ? " · " + esc(e.area) : ""}</div><div class="inst">${md(e.institution)}</div>${(e.highlights || []).map(h => `<div class="inst">${md(h)}</div>`).join("")}</div>
     </div>`).join(""));
   }
 
