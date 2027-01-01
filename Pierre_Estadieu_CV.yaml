@@ -53,6 +53,13 @@ cv:
       - Working in agile teams through constant change.
     certification:
       - Vector Certified Embedded Professional (CEP), 2022, renewed 2024.
+    languages:
+      - label: French
+        details: Native
+      - label: English
+        details: Fluent (full professional proficiency)
+      - label: German
+        details: Professional working proficiency
     education:
       - institution: "[Grenoble INP – ENSE3](https://ense3.grenoble-inp.fr/en)"
         area: Control Engineering (Dipl.-Ing. equivalent)

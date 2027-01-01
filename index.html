@@ -387,7 +387,7 @@ function render(data) {
   const done = new Set(["summary", "education", jobsKey, ossKey]);
   const rest = Object.keys(S).filter(k => !done.has(k));
   const listCard = k => sectionCard(k, Array.isArray(S[k])
-    ? `<ul class="list">${S[k].map(x => `<li>${md(typeof x === "string" ? x : (x.name || x.label || JSON.stringify(x)))}</li>`).join("")}</ul>`
+    ? `<ul class="list">${S[k].map(x => `<li>${typeof x === "string" ? md(x) : x.label ? `<strong>${md(x.label)}:</strong> ${md(x.details || "")}` : md(x.name || JSON.stringify(x))}</li>`).join("")}</ul>`
     : `<p>${md(S[k])}</p>`);
   for (let i = 0; i < rest.length; i += 2) {
     html += rest[i + 1] ? `<div class="two-col" style="margin-bottom:1.25rem">${listCard(rest[i])}${listCard(rest[i + 1])}</div>` : listCard(rest[i]);
@@ -481,7 +481,12 @@ document.getElementById("theme").onclick = () => {
 document.getElementById("src-link").href = CV_FILE;
 fetch(CV_FILE, { cache: "no-cache" })
   .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); document.getElementById("updated").textContent = r.headers.get("last-modified") ? new Date(r.headers.get("last-modified")).toLocaleDateString() : new Date().toLocaleDateString(); return r.text(); })
-  .then(t => render(jsyaml.load(t)))
+  .then(t => {
+    render(jsyaml.load(t));
+    // Content arrives after load, so jump to a #section link ourselves.
+    const target = location.hash.length > 1 && !location.hash.startsWith("#skills=") && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView();
+  })
   .catch(err => {
     const e = document.getElementById("error");
     e.style.display = "block";
