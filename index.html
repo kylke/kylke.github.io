@@ -105,12 +105,13 @@
     transition: opacity .2s, background .2s;
   }
   .job li .yr { display: inline-block; min-width: 7.4rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
-  .job li .tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
-  .job li .tag { font-size: .72rem; padding: .05rem .5rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); cursor: pointer; }
+  .job li .tags, .oss-tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+  .job li .tag, .oss .tag { font-size: .72rem; padding: .05rem .5rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); cursor: pointer; }
   .job.collapsed ul { display: none; }
   body.filtering .job li { opacity: .3; }
   body.filtering .job li.match { opacity: 1; background: var(--hl); }
   body.filtering .job.nomatch { display: none; }
+  body.filtering section.card.nomatch { display: none; }
   mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 0 .1rem; }
 
   .list { margin: 0; padding-left: 1.2rem; }
@@ -120,7 +121,10 @@
   .edu .years { color: var(--muted); font-variant-numeric: tabular-nums; }
   .edu .deg { font-weight: 600; }
   .edu .inst { color: var(--muted); font-size: .92rem; }
-  .oss { margin-bottom: 1rem; }
+  .oss { margin: 0 -.7rem 1rem; padding: .45rem .7rem; border-radius: 8px; transition: opacity .2s, background .2s; }
+  .oss-tags { margin-top: .35rem; padding-left: calc(17px + .5rem); }
+  body.filtering .oss { opacity: .3; }
+  body.filtering .oss.match { opacity: 1; background: var(--hl); }
   .oss:last-child { margin-bottom: 0; }
   .oss-name { display: flex; align-items: center; gap: .5rem; font-weight: 600; font-size: 1.02rem; }
   .oss-name svg { width: 17px; height: 17px; color: var(--muted); flex: none; }
@@ -144,14 +148,15 @@
   @media print {
     :root, [data-theme="dark"] { --bg: #fff; --card: #fff; --text: #000; --muted: #444; --line: #ccc; --accent: #234e8c; --accent-soft: #eef2f8; --shadow: none; }
     body { font-size: 11pt; }
-    .toolbar, .no-print, #skills, .toggle, .job li .tags { display: none !important; }
+    .toolbar, .no-print, #skills, .toggle, .job li .tags, .oss-tags { display: none !important; }
     main { padding: 0; max-width: none; }
     section.card { border: none; padding: .4rem 0; margin-bottom: .6rem; }
     section.card > h2, .job-head { break-after: avoid; }
     .job li, .edu, .two-col section.card { break-inside: avoid; }
     .job.collapsed ul { display: block !important; }
-    body.filtering .job li { opacity: 1 !important; background: none !important; }
+    body.filtering .job li, body.filtering .oss { opacity: 1 !important; background: none !important; }
     body.filtering .job.nomatch { display: block !important; }
+    body.filtering section.card.nomatch { display: block !important; }
     .stats { display: none; }
     a { color: inherit; }
   }
@@ -210,6 +215,9 @@ const TAG_GROUPS = {
     "Customer support": [/support/i, /escalat/i],
     "Coaching & mentoring": [/coach/i, /mentor/i, /train/i],
     "Agile": [/agile/i],
+  },
+  "Software engineering": {
+    "Agentic engineering": [/agentic/i],
   },
 };
 
@@ -319,10 +327,13 @@ function render(data) {
   // ---- Summary
   if (S.summary) html += sectionCard("summary", S.summary.map(p => `<p style="margin:0 0 .5rem">${md(p)}</p>`).join(""));
 
-  // ---- Skill filter
+  // ---- Skill filter (experience items and open source entries)
+  const ossKey = Object.keys(S).find(k => /open_source/i.test(k));
+  const ossText = o => `${o.name || ""} ${o.summary || ""} ${(o.highlights || []).join(" ")}`;
   if (jobs.length) {
     const counts = {};
-    jobs.forEach(j => (j.highlights || []).forEach(h => tagsFor(h).forEach(t => counts[t] = (counts[t] || 0) + 1)));
+    const taggable = [...jobs.flatMap(j => j.highlights || []), ...(ossKey ? S[ossKey].map(ossText) : [])];
+    taggable.forEach(h => tagsFor(h).forEach(t => counts[t] = (counts[t] || 0) + 1));
     let chips = "";
     for (const [g, tags] of Object.entries(TAG_GROUPS)) {
       const present = Object.keys(tags).filter(t => counts[t]);
@@ -333,7 +344,7 @@ function render(data) {
     nav.push("skills");
     html += `<section class="card no-print" id="skills"><h2>Explore by skill</h2>
       <div class="filter-bar">${chips}</div>
-      <div class="filter-hint" id="hint">Select one or more skills to highlight matching experience.</div></section>`;
+      <div class="filter-hint" id="hint">Select one or more skills to highlight matching experience and projects.</div></section>`;
   }
 
   // ---- Experience timeline
@@ -355,13 +366,13 @@ function render(data) {
   }
 
   // ---- Open source (name + summary entries)
-  const ossKey = Object.keys(S).find(k => /open_source/i.test(k));
   if (ossKey) {
-    html += sectionCard(ossKey, S[ossKey].map(o => `<div class="oss">
+    html += sectionCard(ossKey, S[ossKey].map(o => { const tags = tagsFor(ossText(o)); return `<div class="oss" data-tags="${esc(tags.join("|"))}">
       <div class="oss-name">${ICON.github}${md(o.name)}</div>
       ${o.summary ? `<div class="oss-sum">${md(o.summary)}</div>` : ""}
+      ${tags.length ? `<div class="tags oss-tags">${tags.map(t => `<span class="tag" data-tag="${esc(t)}">${esc(t)}</span>`).join("")}</div>` : ""}
       ${(o.highlights || []).length ? `<ul class="list">${o.highlights.map(h => `<li>${md(h)}</li>`).join("")}</ul>` : ""}
-    </div>`).join(""));
+    </div>`; }).join(""));
   }
 
   // ---- Education
@@ -415,9 +426,17 @@ function wire() {
       job.classList.toggle("nomatch", selected.size > 0 && !any);
       if (selected.size && any) job.classList.remove("collapsed");
     });
+    document.querySelectorAll("section.card").forEach(sec => {
+      const js = sec.querySelectorAll(".job");
+      sec.classList.toggle("nomatch", js.length > 0 && [...js].every(j => j.classList.contains("nomatch")));
+    });
+    document.querySelectorAll(".oss").forEach(o => {
+      const m = o.dataset.tags.split("|").some(t => selected.has(t));
+      o.classList.toggle("match", m); if (m) n++;
+    });
     document.getElementById("hint").innerHTML = selected.size
       ? `${n} matching item${n !== 1 ? "s" : ""} · <a href="#" id="clear">clear filter</a>`
-      : "Select one or more skills to highlight matching experience.";
+      : "Select one or more skills to highlight matching experience and projects.";
     const clr = document.getElementById("clear");
     if (clr) clr.onclick = e => { e.preventDefault(); selected.clear(); apply(); };
     history.replaceState(null, "", selected.size ? "#skills=" + [...selected].map(encodeURIComponent).join(",") : location.pathname);
