@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierre Estadieu — CV</title>
+<meta name="description" content="Interactive CV">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23234e8c'/><text x='50' y='66' font-size='48' font-family='sans-serif' fill='white' text-anchor='middle'>PE</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<link rel="stylesheet" href="../assets/cv.css">
+</head>
+<body>
+<div class="toolbar no-print">
+  <div class="toolbar-inner">
+    <nav id="nav"></nav>
+    <button class="btn" id="theme" title="Toggle dark mode" aria-label="Toggle dark mode"><span id="theme-label">Dark</span></button>
+    <button class="btn" onclick="window.print()" title="Print or save as PDF">⎙ PDF</button>
+  </div>
+</div>
+
+<main>
+  <div id="error"></div>
+  <div id="app"></div>
+  <footer class="no-print">Generated from <a id="src-link" href="#">the CV YAML</a> · Last updated <span id="updated"></span></footer>
+</main>
+
+<script src="config.js"></script>
+<script src="../assets/cv.js"></script>
+</body>
+</html>

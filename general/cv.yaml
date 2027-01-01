@@ -1,0 +1,79 @@
+cv:
+  name: Pierre Estadieu
+  headline: Senior AUTOSAR Embedded Software Engineer · MICROSAR & Flash Bootloader
+  location: Stuttgart, Germany
+  email: estadieupierre@gmail.com
+  phone: "+491748587788"
+  social_networks:
+    - network: LinkedIn
+      username: pierre-estadieu
+  sections:
+    summary:
+      - Embedded software engineer with 10+ years in automotive AUTOSAR Classic, 9 of them embedded at Vector. Specialist in MICROSAR BSW, RTE and flash bootloader integration across NXP, Renesas, Infineon and ST platforms for OEMs including BMW and Stellantis. First- and second-level expert for ECU extracts and DaVinci tooling, experienced as technical lead and product owner for distributed teams of up to 10 engineers. Hands-on with agentic AI coding, applied in my own open-source projects and at work.
+    technical_work_experience:
+      - company: Technology & Strategy (consultancy) — on-site at Vector Informatik
+        position: AUTOSAR Embedded Software Engineer
+        start_date: 2018-01
+        end_date: present
+        location: Stuttgart
+        highlights:
+          - "**2026:** Developed new features for an OEM based on the Eclipse [SysDac project](https://projects.eclipse.org/projects/automotive.sysdac), using agentic AI coding. The collaboration went well and led the OEM to show renewed interest for 2027."
+          - "**2026:** Integrated the BMW flash bootloader on NXP S32K3xx. Resolved escalated customer issues after delivery in runtime, memory optimisation and UDS trace analysis."
+          - "**2024–present:** First- and second-level customer support expert for AUTOSAR ECU extracts and DaVinci tooling. Worked directly with customers to understand their issues and find the best solution for their project. Analysed extract-processing failures, filed product bugs, trained support colleagues, and handled most of the team's escalated cases. Integrated and developed agentic AI tools to speed up analysis. Received consistently positive customer feedback over 3 years."
+          - "**2023:** Product Owner for Stellantis: led MCAL and flash bootloader configuration for 2 new ECU generations, with technical responsibility for 10 engineers across Europe, North America, Egypt and India."
+          - "**2020–2022:** Technical project manager of an agile team that grew from 4 to 7 developers. Configured and delivered MICROSAR and FBL on Tricore, RH850, SPC5/MPC5, S32R, S32K and Broadcom, and coached customers."
+          - "**2019–2020:** Embedded at Vector (temporary staffing): supported and coached Tier 1 suppliers on BMW projects."
+          - "**2018–2019:** Integrated Vector BSW with BMW components to pass BMW FAT and E-Sys tests: delivered ~5 projects on multiple platforms and mentored new colleagues on 5 more."
+          - "**2018:** Performed quality and process audits of MICROSAR components according to ASPICE/ISO 26262."
+      - company: Technology & Strategy (consultancy) — on-site at Bosch
+        position: AUTOSAR Embedded Software Engineer
+        start_date: 2016-10
+        end_date: 2017-12
+        location: Hildesheim
+        highlights:
+          - Migrated hardware-specific CDD components from Renesas V850 to RH850, and integrated the Bosch bootloader and bootloader updater.
+      - company: Continental
+        position: Master Thesis
+        start_date: 2016-03
+        end_date: 2016-09
+        location: Markdorf
+        highlights:
+          - Integrated OS-Applications into a production ECU using Continental's AUTOSAR stack.
+          - Implemented Freedom From Interference (ISO 26262) in Continental's AUTOSAR stack for the first time.
+    open_source_contributions:
+      - name: "[openEaC — ECU as Code](https://github.com/kylke/openEaC)"
+        summary: Builds the software of small CAN ECUs from a Starlark model, using the unchanged AUTOSAR OS and BSW of EasyXMen, a generated configuration, CMake, and tests on an emulated board (QEMU), with no AUTOSAR authoring tool needed. Built with agentic AI coding.
+      - name: "[openEaC netSim — Network Simulator](https://github.com/kylke/openEaC_netSim)"
+        summary: A Rust CAN network simulator with a browser GUI. It runs emulated ECUs under test, plays the rest of the bus, decodes the trace into signals and connects to Vector SIL Kit, all on a deterministic simulation clock. Built with agentic AI coding.
+      - name: "[Taiwanese Mahjong](https://github.com/kylke/mahjong)"
+        summary: A 16-tile Taiwanese mahjong game in Dart/Flutter for Android, desktop and the browser, with bots, LAN multiplayer and automatic scoring. Built as a hands-on project to learn agentic coding with AI assistants.
+    soft_skills:
+      - Fast ramp-up on new projects, toolchains and hardware.
+      - Delivering under tight deadlines with demanding OEM customers.
+      - Working in agile teams through constant change.
+    certification:
+      - Vector Certified Embedded Professional (CEP), 2022, renewed 2024.
+    languages:
+      - label: French
+        details: Native
+      - label: English
+        details: Fluent (full professional proficiency)
+      - label: German
+        details: Professional working proficiency
+    education:
+      - institution: "[Grenoble INP – ENSE3](https://ense3.grenoble-inp.fr/en), France"
+        area: Control Engineering
+        degree: Diplôme d'Ingénieur (Master's level)
+        start_date: 2013
+        end_date: 2016
+        highlights:
+          - Master thesis at Continental (AUTOSAR, Freedom From Interference).
+      - institution: Lycée Déodat de Séverac, Toulouse, France
+        area: Preparatory classes for engineering schools (CPGE)
+        degree: PTSI / PT*
+        start_date: 2011
+        end_date: 2013
+    hobbies:
+      - Caving, alpinism, climbing, trekking, biking
+design:
+  theme: classic

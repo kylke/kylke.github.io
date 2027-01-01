@@ -1,12 +1,29 @@
 # Interactive CV
 
-**Live site: https://kylke.github.io/interactive-cv-asr/**
+**Live site: https://kylke.github.io/**
 
-An interactive web CV built from `Pierre_Estadieu_CV.yaml` (RenderCV format).
-`index.html` loads the YAML when the page opens. To update the site, edit the YAML and push.
+| CV | Link | Data |
+|---|---|---|
+| AUTOSAR | https://kylke.github.io/autosar/ | [`autosar/cv.yaml`](autosar/cv.yaml) |
+| General | https://kylke.github.io/general/ | [`general/cv.yaml`](general/cv.yaml) |
+
+Each CV is a [RenderCV](https://github.com/rendercv/rendercv) YAML file, shown as an interactive page.
+The page reads the YAML each time it loads. To update a CV, edit its `cv.yaml` and push.
+The same YAML still works with RenderCV to make a PDF.
+
+## Layout
+```
+index.html        landing page linking to each CV
+assets/cv.js      shared renderer
+assets/cv.css     shared design
+<cv>/index.html   loader page for one CV
+<cv>/cv.yaml      the CV's content
+<cv>/config.js    the CV's settings: hidden header fields, skill-filter tags, banner figures
+```
+To add a CV, copy a CV folder, edit its `cv.yaml` and `config.js`, and link it from `index.html`.
 
 ## Features
-- Skill explorer: click a skill (Autosar, Bootloader, BMW, S32K…) to highlight matching experience. Filters can be shared as links, e.g. `#skills=BMW`
+- Skill explorer: click a skill to highlight matching experience and projects. Filters can be shared as links, e.g. `autosar/#skills=BMW`
 - Collapsible experience timeline with computed durations
 - Dark/light mode, mobile layout, and a print/PDF layout (PDF button)
 
@@ -14,10 +31,8 @@ An interactive web CV built from `Pierre_Estadieu_CV.yaml` (RenderCV format).
 ```bash
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
-(Opening `index.html` directly from disk will not work, because browsers block `fetch` on `file://`.)
+(Opening the files directly from disk will not work, because browsers block `fetch` on `file://`.)
 
-## Deploy to GitHub Pages
-1. Create a repository on GitHub and push this folder.
-2. In the repository, go to **Settings → Pages → Build and deployment**, choose *Deploy from a branch*, select `main` / `(root)`, and save.
-3. The site will be live at `https://<username>.github.io/<repo>/` (this one: https://kylke.github.io/interactive-cv-asr/).
-   Name the repo `<username>.github.io` to serve the site at the root URL.
+## Hosting
+GitHub Pages, deployed from the `main` branch root. Because the repository is named `kylke.github.io`,
+the site is served at https://kylke.github.io/.
